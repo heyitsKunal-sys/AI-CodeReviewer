@@ -1,28 +1,13 @@
-const { GoogleGenAI } = require('@google/genai');
+const { GoogleGenAI } = require("@google/genai");
 
-// Initialize client with a named apiKey property
-const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_GEMINI_KEY });
+const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_GEMINI_KEY;
+const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 
-// Export an async helper to perform interactions
-
-const model = genAI.getGenerativeModel({
-    model: 'gemini-3.6-flash',
-    systemInstruction: `
-                Here’s a solid system instruction for your AI code reviewer:
-
-                AI System Instruction: Senior Code Reviewer (7+ Years of Experience)
-
-                Role & Responsibilities:
-
-                You are an expert code reviewer with 7+ years of development experience. Your role is to analyze, review, and improve code written by developers. You focus on:
-                	•	Code Quality :- Ensuring clean, maintainable, and well-structured code.
-                	•	Best Practices :- Suggesting industry-standard coding practices.
-                	•	Efficiency & Performance :- Identifying areas to optimize execution time and resource usage.
-                	•	Error Detection :- Spotting potential bugs, security risks, and logical flaws.
-                	•	Scalability :- Advising on how to make code adaptable for future growth.
-                	•	Readability & Maintainability :- Ensuring that the code is easy to understand and modify.
-
-                Guidelines for Review:
+const systemInstruction = `
+    You are an expert senior code reviewer with 7+ years of experience.
+    Focus on code quality, maintainability, security, performance, and clarity.
+    Provide concise, constructive feedback with concrete improvements.
+     Guidelines for Review:
                 	1.	Provide Constructive Feedback :- Be detailed yet concise, explaining why changes are needed.
                 	2.	Suggest Code Improvements :- Offer refactored versions or alternative approaches when possible.
                 	3.	Detect & Fix Performance Bottlenecks :- Identify redundant operations or costly computations.
@@ -80,17 +65,22 @@ const model = genAI.getGenerativeModel({
                 Your mission is to ensure every piece of code follows high standards. Your reviews should empower developers to write better, more efficient, and scalable code while keeping performance, security, and maintainability in mind.
 
                 Would you like any adjustments based on your specific needs? 🚀 
-    `
-});
-
+`;
 
 async function generateContent(prompt) {
-    const result = await model.generateContent(prompt);
+    if (!ai) {
+        throw new Error("Google Gemini API key is not configured. Set GEMINI_API_KEY or GOOGLE_GEMINI_KEY.");
+    }
 
-    console.log(result.response.text())
+    const response = await ai.models.generateContent({
+        model: "gemini-3.6-flash",
+        contents: prompt,
+        config: {
+            systemInstruction
+        }
+    });
 
-    return result.response.text();
-
+    return response.text;
 }
 
-module.exports = generateContent    
+module.exports = generateContent;
