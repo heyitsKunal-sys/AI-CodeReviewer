@@ -1,15 +1,10 @@
-import { SignIn } from "@clerk/react";
-
 const Login = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black">
-      <SignIn
-        routing="path"
-        path="/login"
-        signUpUrl="/signup"
-        signInUrl="/login"
-        forceRedirectUrl="/review"
-      />
+    <div className="min-h-screen flex items-center justify-center bg-black text-white">
+      <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-8 text-center">
+        <h1 className="text-2xl font-semibold">Login</h1>
+        <p className="mt-2 text-zinc-400">Authentication is disabled in this local demo.</p>
+      </div>
     </div>
   );
 };
