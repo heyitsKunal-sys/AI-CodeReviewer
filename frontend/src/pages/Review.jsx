@@ -7,6 +7,7 @@ import Editor from "@monaco-editor/react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/cjs/styles/prism";
 import { Button } from "@/components/ui/button";
+import Footer from "@/components/Footer";
 
 const Review = () => {
     const [code, setCode] = useState("// Paste your code here...");
@@ -332,6 +333,7 @@ const Review = () => {
                     </div>
                 )
             }
+            <Footer />
         </div>
     );
 };
