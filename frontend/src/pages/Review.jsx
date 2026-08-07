@@ -12,6 +12,7 @@ import Footer from "@/components/Footer";
 const Review = () => {
     const [code, setCode] = useState("// Paste your code here...");
     const [language, setLanguage] = useState("javascript");
+    const [fileName, setFileName] = useState("");
     const [review, setReview] = useState(`Your AI review will appear here.`);
     const [loading, setLoading] = useState(false);
     const editorRef = useRef(null);
@@ -27,6 +28,7 @@ const Review = () => {
         name: "",
         email: "",
     });
+
 
     useEffect(() => {
         const getUser = async () => {
@@ -86,7 +88,23 @@ const Review = () => {
                 prompt: code,
             });
 
-            setReview(data.response || "no review returned");
+            const aiReview = data.response || "No review returned";
+
+            setReview(aiReview);
+
+            // Save review to MongoDB
+            await api.post(
+                "/api/reviews/save",
+                {
+                    title: fileName.trim() || `Review ${new Date().toLocaleString()}`,
+                    language,
+                    originalCode: code,
+                    aiReview,
+                },
+                {
+                    withCredentials: true,
+                }
+            );
         } catch (error) {
             console.error(error);
 
@@ -224,6 +242,19 @@ const Review = () => {
 
                             {/* Left Panel */}
                             <div className="border border-zinc-800 rounded-2xl bg-zinc-950 overflow-hidden flex flex-col">
+                                <div className="p-4 border-b border-zinc-800">
+                                    <label className="block text-sm font-medium text-zinc-300 mb-2">
+                                        File Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        placeholder="Example: Navbar.jsx"
+                                        value={fileName}
+                                        onChange={(e) => setFileName(e.target.value)}
+                                        className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-white outline-none focus:border-cyan-500"
+                                    />
+                                </div>
 
                                 <div className="flex items-center justify-between p-4 border-b border-zinc-800">
                                     <select
