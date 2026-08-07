@@ -4,9 +4,10 @@ import { User, Mail, Save, Trash2 } from "lucide-react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import api from "../../api/axios";
-import { Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const ProfileCard = () => {
+    const navigate = useNavigate();
     const [profile, setProfile] = useState({
         name: "",
         email: "",
@@ -76,7 +77,7 @@ const ProfileCard = () => {
 
             alert("Account deleted successfully.");
 
-            Navigate("/");
+            navigate("/",{replace: true});
 
         } catch (err) {
             console.log(err);
@@ -86,22 +87,22 @@ const ProfileCard = () => {
     };
 
     return (
-        <motion.section
-            initial={{ opacity: 0, y: 30 }}
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mt-12 flex justify-center"
+            className=" w-full rounded-3xl bg-[#111113]  "
         >
             <div
                 className="
         w-full
-        max-w-2xl
+        max-w-5xl
         rounded-3xl
         border
         border-white/5
         bg-[#111113]
-        p-8
-        shadow-[0_20px_60px_rgba(0,0,0,.35)]
+        p-10
+        shadow-[0_25px_80px_rgba(0,0,0,.45)]
       "
             >
                 {/* Avatar */}
@@ -116,7 +117,7 @@ const ProfileCard = () => {
             items-center
             justify-center
             rounded-full
-            bg-gradient-to-br
+            bg-linear-to-br
             from-violet-600
             via-fuchsia-500
             to-orange-400
@@ -248,7 +249,7 @@ const ProfileCard = () => {
 
                 </div>
             </div>
-        </motion.section>
+        </motion.div>
     );
 };
 

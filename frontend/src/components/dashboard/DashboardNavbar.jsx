@@ -2,8 +2,15 @@ import { useEffect, useState } from "react";
 import { LogOut } from "lucide-react";
 import api from "../../api/axios";
 import { useNavigate } from "react-router-dom";
+import ProfileCard from "./ProfileCard";
+import {
+    Dialog,
+    DialogContent,
+} from "../ui/dialog";
+import { Button } from "../ui/button";
 
 const DashboardNavbar = () => {
+    const [openProfile, setOpenProfile] = useState(false);
     const [user, setUser] = useState(null);
     const navigate = useNavigate();
 
@@ -50,7 +57,7 @@ const DashboardNavbar = () => {
                         <span className="text-white">Code</span>
                         <span
                             className="
-        bg-gradient-to-r
+        bg-linear-to-r
         from-cyan-400
         via-sky-400
         to-blue-500
@@ -71,7 +78,8 @@ const DashboardNavbar = () => {
                 <div className="flex items-center gap-4">
 
                     {/* User Card */}
-                    <div className="flex items-center gap-3 rounded-2xl border border-white/5 bg-[#111113] px-4 py-2 transition-all duration-300 hover:border-white/10">
+                    <Button onClick={() => setOpenProfile(true)}
+                        className="flex items-center gap-3 rounded-2xl border border-white/5 bg-[#111113] px-4 py-2 transition-all duration-300 hover:border-white/10 hover:bg-[#18181B] ">
 
                         <div className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-800 text-sm font-semibold text-white">
                             {user?.name?.charAt(0).toUpperCase()}
@@ -87,7 +95,7 @@ const DashboardNavbar = () => {
                             </p>
                         </div>
 
-                    </div>
+                    </Button>
 
                     {/* Logout */}
                     <button
@@ -115,6 +123,25 @@ const DashboardNavbar = () => {
 
                 </div>
             </div>
+            <Dialog
+                open={openProfile}
+                onOpenChange={setOpenProfile}
+            >
+                <DialogContent
+                    className="
+      max-w-5xl!
+      w-xl
+      border
+      border-white/10
+      bg-[#09090B]
+      p-0
+      rounded-3xl
+      overflow-hidden
+    "
+                >
+                    <ProfileCard />
+                </DialogContent>
+            </Dialog>
         </header>
     );
 };

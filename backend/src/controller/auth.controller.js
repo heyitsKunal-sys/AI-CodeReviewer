@@ -1,4 +1,5 @@
 const User = require("../models/user.model");
+const Review = require("../models/review.model");
 
 module.exports.register = async (req, res) => {
     try {
@@ -129,6 +130,35 @@ module.exports.updateProfile = async (req, res) => {
 
     }
 
+};
+module.exports.deleteAccount = async (req, res) => {
+    try {
+        const userId = req.user._id;
+
+        // Delete all reviews of this user
+        await Review.deleteMany({
+            user: userId,
+        });
+
+        // Delete user
+        await User.findByIdAndDelete(userId);
+
+        // Remove cookie
+        res.clearCookie("token");
+
+        res.status(200).json({
+            success: true,
+            message: "Account deleted successfully",
+        });
+
+    } catch (err) {
+        console.log(err);
+
+        res.status(500).json({
+            success: false,
+            message: "Server Error",
+        });
+    }
 };
 module.exports.logout = (req, res) => {
     res.clearCookie("token");

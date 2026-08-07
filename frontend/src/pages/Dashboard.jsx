@@ -1,7 +1,7 @@
 import DashboardNavbar from "../components/dashboard/DashboardNavbar";
 import DashboardStats from "../components/dashboard/DashboardStats";
 import RecentReviews from "../components/dashboard/RecentReviews";
-import ProfileCard from "../components/dashboard/ProfileCard";
+
 
 const Dashboard = () => {
   return (
@@ -13,7 +13,7 @@ const Dashboard = () => {
 
         <RecentReviews />
 
-        <ProfileCard />
+        
       </div>
     </div>
   );
