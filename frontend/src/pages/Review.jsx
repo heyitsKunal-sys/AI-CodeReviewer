@@ -33,11 +33,8 @@ const Review = () => {
     useEffect(() => {
         const getUser = async () => {
             try {
-                const res = await axios.get(
-                    "http://localhost:3000/auth/me",
-                    {
-                        withCredentials: true,
-                    }
+                const res = await axios.get("/auth/me"
+                    
                 );
 
                 setUser(res.data);
