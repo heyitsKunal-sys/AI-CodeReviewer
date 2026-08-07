@@ -1,124 +1,255 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { User, Mail, Camera, Save } from "lucide-react";
+import { User, Mail, Save, Trash2 } from "lucide-react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import api from "../../api/axios";
+import { Navigate } from "react-router-dom";
 
 const ProfileCard = () => {
-  const [profile, setProfile] = useState({
-    name: "Kunal Bhardwaj",
-    email: "kunal@example.com",
-  });
-
-  const handleChange = (e) => {
-    setProfile({
-      ...profile,
-      [e.target.name]: e.target.value,
+    const [profile, setProfile] = useState({
+        name: "",
+        email: "",
     });
-  };
+    useEffect(() => {
+        fetchProfile();
+    }, []);
 
-  const handleSave = () => {
-    // API call will come here later
-    alert("Profile Updated Successfully");
-  };
+    const fetchProfile = async () => {
+        try {
+            const { data } = await api.get("/auth/me", {
+                withCredentials: true,
+            });
 
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 25 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="
-        mt-12
+            setProfile({
+                name: data.name,
+                email: data.email,
+            });
+
+        } catch (err) {
+            console.log(err);
+        }
+    };
+
+    const handleChange = (e) => {
+        setProfile({
+            ...profile,
+            [e.target.name]: e.target.value,
+        });
+    };
+
+    const handleSave = async () => {
+        try {
+            const { data } = await api.put(
+                "/auth/profile",
+                profile,
+                {
+                    withCredentials: true,
+                }
+            );
+
+            setProfile(data.user);
+
+            alert("Profile updated successfully");
+
+        } catch (err) {
+            console.log(err);
+
+            alert(
+                err.response?.data?.message ||
+                "Failed to update profile"
+            );
+        }
+    };
+
+    const handleDelete = async () => {
+        const confirmed = window.confirm(
+            "This action cannot be undone.\n\nDelete your account?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+            await api.delete("/auth/delete", {
+                withCredentials: true,
+            });
+
+            alert("Account deleted successfully.");
+
+            Navigate("/");
+
+        } catch (err) {
+            console.log(err);
+
+            alert("Failed to delete account.");
+        }
+    };
+
+    return (
+        <motion.section
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mt-12 flex justify-center"
+        >
+            <div
+                className="
+        w-full
+        max-w-2xl
         rounded-3xl
         border
-        border-zinc-800
-        bg-[#111827]
+        border-white/5
+        bg-[#111113]
         p-8
+        shadow-[0_20px_60px_rgba(0,0,0,.35)]
       "
-    >
-      <div className="flex flex-col lg:flex-row gap-10 items-center lg:items-start">
-        {/* Avatar */}
-
-        <div className="flex flex-col items-center">
-          <div className="relative">
-            <img
-              src="https://ui-avatars.com/api/?name=Kunal+Bhardwaj&background=0891b2&color=fff&size=256"
-              alt="profile"
-              className="w-36 h-36 rounded-full object-cover border-4 border-zinc-500"
-            />
-
-            <Button
-              className="
-                absolute
-                bottom-1
-                right-1
-                p-2
-                rounded-full
-                bg-zinc-400
-                hover:bg-zinc-600
-                transition
-              "
             >
-              <Camera size={18} />
-            </Button>
-          </div>
+                {/* Avatar */}
 
-          <p className="mt-5 text-zinc-600 text-sm">
-            Upload Profile Picture
-          </p>
-        </div>
+                <div className="flex flex-col items-center">
 
-        {/* Form */}
+                    <div
+                        className="
+            flex
+            h-24
+            w-24
+            items-center
+            justify-center
+            rounded-full
+            bg-gradient-to-br
+            from-violet-600
+            via-fuchsia-500
+            to-orange-400
+            text-3xl
+            font-bold
+            text-white
+            shadow-lg
+            shadow-fuchsia-500/20
+          "
+                    >
+                        {profile.name
+                            ?.split(" ")
+                            .map((word) => word[0])
+                            .join("")
+                            .slice(0, 2)
+                            .toUpperCase()}
+                    </div>
 
-        <div className="flex-1 space-y-6 w-full">
-          <h2 className="text-3xl font-bold">
-            My Profile
-          </h2>
+                    <h2 className="mt-5 text-2xl font-semibold text-white">
+                        {profile.name}
+                    </h2>
 
-          <div className="space-y-2">
-            <label className="text-zinc-400 flex items-center gap-2">
-              <User size={18} />
-              Full Name
-            </label>
+                    <p className="mt-1 text-sm text-zinc-500">
+                        {profile.email}
+                    </p>
+                </div>
 
-            <Input
-              name="name"
-              value={profile.name}
-              onChange={handleChange}
-              className="h-12"
-            />
-          </div>
+                {/* Divider */}
 
-          <div className="space-y-2">
-            <label className="text-zinc-400 flex items-center gap-2">
-              <Mail size={18} />
-              Email Address
-            </label>
+                <div className="my-8 h-px bg-white/5" />
 
-            <Input
-              name="email"
-              value={profile.email}
-              onChange={handleChange}
-              className="h-12"
-            />
-          </div>
+                <h3 className="mb-6 text-xl font-semibold text-white">
+                    Personal Information
+                </h3>
 
-          <Button
-            onClick={handleSave}
-            className="
-              mt-4
-              w-full
-              lg:w-fit
-              bg-cyan-500
-              hover:bg-cyan-600
+                {/* Name */}
+
+                <div className="mb-5">
+                    <label className="mb-2 flex items-center gap-2 text-sm text-zinc-400">
+                        <User size={17} />
+                        Full Name
+                    </label>
+
+                    <Input
+                        name="name"
+                        value={profile.name}
+                        onChange={handleChange}
+                        className="
+              h-12
+              rounded-xl
+              border-white/5
+              bg-[#18181B]
+              text-white
+              placeholder:text-zinc-500
+              focus-visible:ring-0
+              focus-visible:border-fuchsia-500/40
             "
-          >
-            <Save className="mr-2 h-4 w-4" />
-            Save Changes
-          </Button>
-        </div>
-      </div>
-    </motion.section>
-  );
+                    />
+                </div>
+
+                {/* Email */}
+
+                <div>
+                    <label className="mb-2 flex items-center gap-2 text-sm text-zinc-400">
+                        <Mail size={17} />
+                        Email Address
+                    </label>
+
+                    <Input
+                        name="email"
+                        value={profile.email}
+                        onChange={handleChange}
+                        className="
+              h-12
+              rounded-xl
+              border-white/5
+              bg-[#18181B]
+              text-white
+              placeholder:text-zinc-500
+              focus-visible:ring-0
+              focus-visible:border-fuchsia-500/40
+            "
+                    />
+                </div>
+
+                {/* Buttons */}
+
+                <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-between">
+
+                    <Button
+                        onClick={handleDelete}
+                        variant="outline"
+                        className="
+              h-11
+              rounded-xl
+              border-red-500/20
+              bg-transparent
+              text-red-400
+              hover:border-red-500/40
+              hover:bg-red-500/10
+              hover:text-red-300
+            "
+                    >
+                        <Trash2 className="mr-2 h-4 w-4" />
+                        Delete Account
+                    </Button>
+
+                    <Button
+                        onClick={handleSave}
+                        className="
+              h-11
+              rounded-xl
+              bg-linear-to-r
+              from-violet-600
+              via-fuchsia-500
+              to-orange-400
+              px-6
+              font-medium
+              text-white
+              transition-all
+              duration-300
+              hover:scale-[1.02]
+              hover:shadow-[0_0_30px_rgba(168,85,247,.35)]
+            "
+                    >
+                        <Save className="mr-2 h-4 w-4" />
+                        Save Changes
+                    </Button>
+
+                </div>
+            </div>
+        </motion.section>
+    );
 };
 
 export default ProfileCard;

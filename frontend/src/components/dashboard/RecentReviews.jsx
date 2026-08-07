@@ -81,14 +81,20 @@ ${review.aiReview}
 
     return (
         <section>
-            <div className="flex items-center justify-between mb-8">
-                <h2 className="text-3xl font-bold text-white">
-                    Recent Reviews
-                </h2>
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <h2 className="text-3xl font-semibold tracking-tight text-white">
+                        Recent Reviews
+                    </h2>
 
-                <p className="text-zinc-400">
+                    <p className="mt-1 text-sm text-zinc-500">
+                        All your AI generated reviews are stored here.
+                    </p>
+                </div>
+
+                <div className="rounded-xl border border-white/5 bg-[#111113] px-4 py-2 text-sm text-zinc-400">
                     {reviews.length} Reviews
-                </p>
+                </div>
             </div>
 
             <div className="space-y-5">
@@ -99,23 +105,57 @@ ${review.aiReview}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.15 }}
                         whileHover={{ scale: 1.01 }}
-                        className="rounded-2xl border border-zinc-800 bg-[#111827] p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+                        className="
+group
+flex
+flex-col
+gap-6
+rounded-3xl
+border
+border-white/5
+bg-[#111113]
+p-6
+transition-all
+duration-300
+hover:-translate-y-1
+hover:border-zinc-700
+hover:shadow-[0_10px_40px_rgba(0,0,0,.35)]
+lg:flex-row
+lg:items-center
+lg:justify-between
+"
                     >
                         <div className="flex items-center gap-4">
-                            <div className="p-4 rounded-xl bg-cyan-500/20 text-cyan-400">
+                            <div
+                                className="
+  flex
+  h-14
+  w-14
+  items-center
+  justify-center
+  rounded-2xl
+  bg-linear-to-br
+  from-violet-600
+  via-fuchsia-500
+  to-orange-400
+  text-white
+  shadow-lg
+  shadow-fuchsia-500/20
+  "
+                            >
                                 <FileCode2 size={30} />
                             </div>
 
                             <div>
-                                <h3 className="text-xl font-semibold text-white">
+                                <h3 className="text-lg font-semibold tracking-tight">
                                     {review.title}
                                 </h3>
 
-                                <p className="text-zinc-400">
+                                <p className="mt-1 inline-flex w-fit rounded-full bg-zinc-800 px-3 py-1 text-xs font-medium text-zinc-300">
                                     {review.language}
                                 </p>
 
-                                <p className="text-sm text-zinc-500 mt-1">
+                                <p className="text-xs tracking-wide uppercase text-zinc-500">
                                     {new Date(review.createdAt).toLocaleDateString()} •{" "}
                                     {new Date(review.createdAt).toLocaleTimeString()}
                                 </p>
@@ -123,24 +163,24 @@ ${review.aiReview}
                         </div>
 
                         <div className="flex flex-wrap gap-3">
-                            <Button
-                                variant="ghost"
+                            <Button className="h-10 rounded-xl border border-white/5 bg-zinc-900 px-4 text-zinc-300 hover:bg-zinc-800 hover:text-white "
+
                                 onClick={() => setSelectedReview(review)}
                             >
                                 <Eye className="mr-2 h-4 w-4" />
                                 View
                             </Button>
 
-                            <Button
-                                variant="ghost"
+                            <Button className="h-10 rounded-xl border border-white/5 bg-zinc-900 px-4 text-zinc-300 hover:bg-zinc-800 hover:text-white "
+
                                 onClick={() => downloadReview(review)}
                             >
                                 <Download className="mr-2 h-4 w-4" />
                                 Download
                             </Button>
 
-                            <Button
-                                variant="destructive"
+                            <Button className="h-10 rounded-xl bg-linear-to-r from-red-600 to-rose-500 text-white hover:opacity-90"
+                                
                                 onClick={() => deleteReview(review._id)}
                             >
                                 <Trash2 className="mr-2 h-4 w-4" />
@@ -154,7 +194,7 @@ ${review.aiReview}
                 open={!!selectedReview}
                 onOpenChange={() => setSelectedReview(null)}
             >
-                <DialogContent className="max-w-5xl bg-[#0f172a] text-white">
+                <DialogContent className="max-w-5xl rounded-3xl border border-white/10 bg-[#111113] text-white">
 
                     <DialogHeader>
 
@@ -164,7 +204,7 @@ ${review.aiReview}
 
                     </DialogHeader>
 
-                    <pre className="max-h-[70vh] overflow-auto whitespace-pre-wrap text-sm">
+                    <pre className="max-h-[70vh] overflow-auto rounded-2xl border border-white/5 bg-black/30 p-6 text-sm leading-7 text-zinc-300 whitespace-pre-wrap">
                         {selectedReview?.aiReview}
                     </pre>
 

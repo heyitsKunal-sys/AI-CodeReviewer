@@ -67,7 +67,7 @@ const Navbar = () => {
                         stiffness: 450,
                         damping: 35,
                       }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600"
+                      className="absolute inset-0 rounded-full bg-linear-to-r from-cyan-500 via-blue-500 to-purple-600"
                     />
                   )}
 
@@ -93,7 +93,7 @@ const Navbar = () => {
           <div className="hidden lg:block">
             <Button
               onClick={() => navigate("/login")}
-              className="rounded-full px-8 bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-105 transition"
+              className="rounded-full px-8 bg-linear-to-r from-cyan-500 to-blue-600 hover:scale-105 transition"
             >
               Get Started →
             </Button>
@@ -134,7 +134,7 @@ const Navbar = () => {
                   setMobileOpen(false);
                   navigate("/login");
                 }}
-                className="mt-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600"
+                className="mt-3 rounded-full bg-linear-to-r from-cyan-500 to-blue-600"
               >
                 Get Started
               </Button>
