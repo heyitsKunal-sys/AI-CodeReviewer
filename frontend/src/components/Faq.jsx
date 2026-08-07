@@ -83,7 +83,7 @@ const FAQ = () => {
           transition={{ delay: 0.2 }}
           className="mt-14 rounded-3xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-xl p-3 md:p-6"
         >
-          <Accordion type="single" collapsible className="w-full">
+          <Accordion type="single" collapsible="true" className="w-full">
 
             {faqs.map((faq, index) => (
               <AccordionItem
