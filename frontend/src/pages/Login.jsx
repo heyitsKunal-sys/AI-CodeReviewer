@@ -2,9 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+
+
 
 const Login = () => {
   const navigate = useNavigate();
+
 
   const [form, setForm] = useState({
     email: "",
@@ -32,14 +38,29 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#0f172a] via-[#111827] to-black flex items-center justify-center">
+
+    <div className="relative min-h-screen bg-linear-to-br from-[#0f172a] via-[#111827] to-black flex items-center justify-center">
+      <Button
+        onClick={() => navigate("/")}
+        className="absolute top-6 left-6 flex items-center gap-2
+  px-4 py-2 rounded-xl
+  bg-white/10 backdrop-blur-md
+  border border-white/20
+  text-white
+  hover:bg-cyan-500/20
+  hover:border-cyan-400
+  transition-all duration-300"
+      >
+        <ArrowLeft size={18} />
+        Back To Home
+      </Button>
       <form
         onSubmit={handleSubmit}
         className=" bg-[#1a1a2e]/80 backdrop-blur-lg border border-gray-700 p-8 rounded-xl w-100 "
       >
         <h1 className="text-3xl text-white font-bold mb-6 text-center">
           Login
-          
+
         </h1>
         <h2 className="text-lg text-white font-bold text-center mb-5 ml-3">
           CodeLensAI 🚀
@@ -67,7 +88,7 @@ const Login = () => {
 
         <button
           type="submit"
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded"
+          className="w-full py-3 rounded-xl bg-linear-to-r from-cyan-400 to-blue-600 text-white font-semibold hover:scale-[1.02] transition-all duration-300"
         >
           Login
         </button>

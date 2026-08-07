@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/axios";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const Signup = () => {
 
@@ -41,10 +43,24 @@ const Signup = () => {
   }
 
   return (
-        
-    <div className="min-h-screen bg-linear-to-br from-[#0f172a] via-[#111827] to-black flex items-center justify-center">
 
-      <div className="w-105 bg-[#1a1a2e]/80 backdrop-blur-lg border border-gray-700 rounded-3xl p-8 shadow-2xl">
+    <div className=" relative min-h-screen bg-linear-to-br from-[#0f172a] via-[#111827] to-black flex items-center justify-center">
+      <Button
+        onClick={() => navigate("/")}
+        className="absolute top-6 left-6 flex items-center gap-2
+  px-4 py-2 rounded-xl
+  bg-white/10 backdrop-blur-md
+  border border-white/20
+  text-white
+  hover:bg-cyan-500/20
+  hover:border-cyan-400
+  transition-all duration-300"
+      >
+        <ArrowLeft size={18} />
+        Back To Home
+      </Button>
+
+      <div className="w-full max-w-md bg-[#1a1a2e]/80 backdrop-blur-lg border border-gray-700 rounded-3xl p-8 shadow-2xl">
 
         <h1 className="text-4xl font-bold text-center text-white mb-2">
           Create Account
@@ -91,11 +107,12 @@ const Signup = () => {
             className="w-full p-3 rounded-xl bg-[#111827] border border-gray-700 text-white outline-none focus:border-cyan-400"
           />
 
-          <button
-            className="w-full py-3 rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 text-white font-bold hover:scale-105 transition"
+          <Button
+            type="submit"
+            className="w-full py-5 rounded-xl bg-linear-to-r from-cyan-400 to-blue-600 text-white font-semibold hover:scale-[1.02] transition-all duration-300"
           >
             Create Account
-          </button>
+          </Button>
 
         </form>
 
@@ -114,7 +131,7 @@ const Signup = () => {
 
     </div>
   );
-    
+
 }
 
 export default Signup;

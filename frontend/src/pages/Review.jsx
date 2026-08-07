@@ -98,7 +98,7 @@ const Review = () => {
             setLoading(false);
         }
     };
-    
+
     const handleSaveProfile = async () => {
         try {
             const { data } = await api.put("/auth/profile", {
@@ -135,6 +135,7 @@ const Review = () => {
             console.error(error);
             alert("Logout failed");
         }
+
     };
     return (
         <div className="min-h-screen bg-black text-white">
@@ -153,6 +154,12 @@ const Review = () => {
                                     transition-all duration-300 rounded-lg font-semibold"
                         >
                             Logout
+                        </Button>
+                        <Button
+                            onClick={() => navigate("/dashboard")}
+                            className="rounded-full bg-linear-to-r from-cyan-500 to-blue-600 text-white hover:scale-105 transition-all"
+                        >
+                            Dashboard
                         </Button>
 
                         <div className="relative">
@@ -288,7 +295,7 @@ const Review = () => {
                 editProfile && (
                     <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-50">
 
-                        <div className="bg-zinc-900 w-[400px] rounded-xl p-6">
+                        <div className="bg-zinc-900 w-100 rounded-xl p-6">
 
                             <h2 className="text-2xl font-bold mb-5">
                                 Edit Profile
