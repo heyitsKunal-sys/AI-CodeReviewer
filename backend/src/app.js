@@ -8,7 +8,7 @@ const authRoutes = require("./routes/auth.routes");
 const reviewRoutes = require("./routes/review.routes");
 
 app.use(cors({
-    origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
+    origin: process.env.FRONTEND_URL,
     credentials: true,
 }));
 app.use(express.json());
