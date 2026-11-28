@@ -7,7 +7,6 @@ import Testimonials from "@/components/Testimonial";
 import HowItWorks from "./HowItWorks";
 import FAQ from "@/components/Faq";
 import CTA from "@/components/Cta";
-import Pricing from "@/components/Pricing";
 
 
 
@@ -34,10 +33,6 @@ function Home() {
 
                 <section id="testimonials">
                     <Testimonials />
-                </section>
-
-                <section id="pricing">
-                    <Pricing />
                 </section>
 
                 <section id="faq">

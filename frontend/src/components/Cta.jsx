@@ -127,32 +127,6 @@ const CTA = () => {
 
             </Link>
 
-            <a href="#pricing">
-
-              <button
-                className="
-                  rounded-full
-                  border
-                  border-zinc-700
-                  bg-zinc-900
-                  px-8
-                  py-4
-                  text-lg
-                  font-semibold
-                  text-white
-                  transition-all
-                  duration-300
-                  hover:border-cyan-400
-                  hover:bg-zinc-800
-                "
-              >
-
-                View Pricing
-
-              </button>
-
-            </a>
-
           </motion.div>
 
           {/* Bottom Stats */}

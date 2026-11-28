@@ -9,7 +9,6 @@ const navItems = [
   { name: "Technologies", id: "technologies" },
   { name: "How It Works", id: "how-it-works" },
   { name: "Testimonials", id: "testimonials" },
-  { name: "Pricing", id: "pricing" },
   { name: "FAQ", id: "faq" },
 ];
 

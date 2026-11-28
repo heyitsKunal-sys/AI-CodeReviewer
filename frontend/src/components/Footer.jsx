@@ -63,10 +63,6 @@ const Footer = () => {
               </li>
 
               <li className="cursor-pointer transition hover:text-cyan-400">
-                Pricing
-              </li>
-
-              <li className="cursor-pointer transition hover:text-cyan-400">
                 FAQ
               </li>
 
