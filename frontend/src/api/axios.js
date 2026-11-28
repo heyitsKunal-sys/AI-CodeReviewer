@@ -1,7 +1,6 @@
 import axios from "axios";
-console.log(import.meta.env.VITE_API_URL)
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: import.meta.env.VITE_API_URL || "https://ai-codereviewer-icna.onrender.com",
   withCredentials: true,
   timeout: 15000,
 });
