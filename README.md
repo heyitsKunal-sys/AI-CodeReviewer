@@ -291,10 +291,11 @@ VITE_API_URL=https://your-backend.onrender.com
 
 ```env
 PORT=3000
-MONGO_URI=your_mongodb_connection_string
+MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 FRONTEND_URL=http://localhost:5173
 AI_API_KEY=your_ai_api_key
+REDIS_URL=redis://localhost:6379
 ```
 
 > **Important:** Never commit `.env` files or API secrets to GitHub.

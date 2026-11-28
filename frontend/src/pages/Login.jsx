@@ -16,6 +16,8 @@ const Login = () => {
     email: "",
     password: "",
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setForm({
@@ -26,14 +28,17 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
 
+    setSubmitting(true);
+    setError("");
     try {
       await api.post("/auth/login", form);
-
-      alert("Login Successful");
       navigate("/review");
     } catch (err) {
-      alert(err.response?.data?.message || "Login Failed");
+      setError(err.response?.data?.message || "Login Failed");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -86,11 +91,18 @@ const Login = () => {
           required
         />
 
+        {error && (
+          <p className="mb-4 text-sm text-red-400" role="alert">
+            {error}
+          </p>
+        )}
+
         <button
           type="submit"
-          className="w-full py-3 rounded-xl bg-linear-to-r from-cyan-400 to-blue-600 text-white font-semibold hover:scale-[1.02] transition-all duration-300"
+          disabled={submitting}
+          className="w-full py-3 rounded-xl bg-linear-to-r from-cyan-400 to-blue-600 text-white font-semibold hover:scale-[1.02] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Login
+          {submitting ? "Logging in..." : "Login"}
         </button>
         <div className="mt-6 text-center">
           <p className="text-zinc-400">

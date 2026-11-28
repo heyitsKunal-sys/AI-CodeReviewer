@@ -1,11 +1,24 @@
 const User = require("../models/user.model");
 const Review = require("../models/review.model");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const cache = require("../config/redis");
+
+const normalizeEmail = (email) => email.trim().toLowerCase();
+const loginCacheKey = (email) => `auth:login:${normalizeEmail(email)}`;
+const profileCacheKey = (id) => `auth:profile:${id}`;
+const generateToken = (user) => jwt.sign(
+    { id: user.id || user._id, email: user.email },
+    process.env.JWT_SECRET,
+    { expiresIn: "7d" }
+);
 
 module.exports.register = async (req, res) => {
     try {
         const { name, email, password } = req.body;
+        const normalizedEmail = normalizeEmail(email);
 
-        const existingUser = await User.findOne({ email });
+        const existingUser = await User.findOne({ email: normalizedEmail });
 
         if (existingUser) {
             return res.status(400).json({
@@ -15,11 +28,22 @@ module.exports.register = async (req, res) => {
 
         const user = await User.create({
             name,
-            email,
+            email: normalizedEmail,
             password,
         });
 
-        const token = user.generateToken();
+        const token = generateToken(user);
+        await cache.del(loginCacheKey(normalizedEmail));
+        await cache.set(
+            profileCacheKey(user._id.toString()),
+            JSON.stringify({
+                id: user._id.toString(),
+                _id: user._id.toString(),
+                name: user.name,
+                email: user.email,
+            }),
+            600
+        );
 
         res.cookie("token", token, {
             httpOnly: true,
@@ -44,8 +68,19 @@ module.exports.register = async (req, res) => {
 module.exports.login = async (req, res) => {
     try {
         const { email, password } = req.body;
+        const normalizedEmail = normalizeEmail(email);
+        let cachedUser = null;
 
-        const user = await User.findOne({ email });
+        const cachedJson = await cache.get(loginCacheKey(normalizedEmail));
+        if (cachedJson) {
+            try {
+                cachedUser = JSON.parse(cachedJson);
+            } catch {
+                await cache.del(loginCacheKey(normalizedEmail));
+            }
+        }
+
+        const user = cachedUser || await User.findOne({ email: normalizedEmail });
 
         if (!user) {
             return res.status(401).json({
@@ -53,7 +88,21 @@ module.exports.login = async (req, res) => {
             });
         }
 
-        const isMatch = await user.comparePassword(password);
+        if (!cachedUser) {
+            await cache.set(
+                loginCacheKey(normalizedEmail),
+                JSON.stringify({
+                    id: user._id.toString(),
+                    name: user.name,
+                    email: user.email,
+                    passwordHash: user.password,
+                }),
+                600
+            );
+        }
+
+        const passwordHash = cachedUser?.passwordHash || user.password;
+        const isMatch = await bcrypt.compare(password, passwordHash);
 
         if (!isMatch) {
             return res.status(401).json({
@@ -61,7 +110,7 @@ module.exports.login = async (req, res) => {
             });
         }
 
-        const token = user.generateToken();
+        const token = generateToken(user);
 
         res.cookie("token", token, {
             httpOnly: true,
@@ -73,7 +122,7 @@ module.exports.login = async (req, res) => {
         res.status(200).json({
             message: "Login successful",
             user: {
-                id: user._id,
+                id: user.id || user._id,
                 name: user.name,
                 email: user.email,
             },
@@ -107,16 +156,24 @@ module.exports.updateProfile = async (req, res) => {
     try {
 
         const { name, email } = req.body;
+        const normalizedEmail = normalizeEmail(email);
+        const previousEmail = req.user.email;
 
         const user = await User.findByIdAndUpdate(
             req.user._id,
             {
                 name,
-                email
+                email: normalizedEmail
             },
             {
                 new: true
             }
+        );
+
+        await cache.del(
+            profileCacheKey(req.user._id.toString()),
+            loginCacheKey(previousEmail),
+            loginCacheKey(normalizedEmail)
         );
 
         res.status(200).json({
@@ -144,6 +201,10 @@ module.exports.deleteAccount = async (req, res) => {
 
         // Delete user
         await User.findByIdAndDelete(userId);
+        await cache.del(
+            profileCacheKey(userId.toString()),
+            loginCacheKey(req.user.email)
+        );
 
         // Remove cookie
         res.clearCookie("token");
